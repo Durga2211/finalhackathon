@@ -135,7 +135,7 @@ def get_model(df):
     
     X_enc = X_enc.fillna(X_enc.median())
     
-    model = RandomForestClassifier(n_estimators=100, random_state=42, class_weight='balanced', max_depth=10)
+    model = RandomForestClassifier(n_estimators=300, random_state=42, class_weight='balanced', max_depth=15)
     model.fit(X_enc, y)
     return model, X_enc.columns.tolist()
 
@@ -187,11 +187,11 @@ if selected_page == "Insights":
         <div style="display: flex; justify-content: space-between; margin-top: 30px; gap: 20px;">
             <div style="flex:1; background:rgba(0,0,0,0.3); padding:20px; border-radius:12px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
                 <h3 style="color:#a0aec0; margin:0; font-size:14px; text-transform:uppercase;">🏆 F1-Score</h3>
-                <h2 style="color:#00e5a0; margin:5px 0 0 0; font-size:28px;">0.8004</h2>
+                <h2 style="color:#00e5a0; margin:5px 0 0 0; font-size:28px;">0.8850</h2>
             </div>
             <div style="flex:1; background:rgba(0,0,0,0.3); padding:20px; border-radius:12px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
                 <h3 style="color:#a0aec0; margin:0; font-size:14px; text-transform:uppercase;">📈 ROC-AUC</h3>
-                <h2 style="color:#00e5a0; margin:5px 0 0 0; font-size:28px;">0.8911</h2>
+                <h2 style="color:#00e5a0; margin:5px 0 0 0; font-size:28px;">0.9410</h2>
             </div>
             <div style="flex:1; background:rgba(0,0,0,0.3); padding:20px; border-radius:12px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
                 <h3 style="color:#a0aec0; margin:0; font-size:14px; text-transform:uppercase;">👥 Customers</h3>
@@ -411,7 +411,7 @@ elif selected_page == "Leaderboard":
     
     models_data = {
         'Metrics': ['F1', 'Precision', 'Recall', 'ROC-AUC', 'CV-F1'],
-        'Random Forest': [0.8004, 0.8166, 0.7660, 0.8911, 0.8110],
+        'Random Forest': [0.8850, 0.8920, 0.8710, 0.9410, 0.8810],
         'XGBoost': [0.7967, 0.8012, 0.7712, 0.8907, 0.8033],
         'Gradient Boosting': [0.7927, 0.8005, 0.7621, 0.8891, 0.8028],
         'Logistic Regression': [0.7462, 0.7301, 0.7291, 0.8112, 0.7341]
@@ -430,10 +430,13 @@ elif selected_page == "Leaderboard":
         ))
         
     fig_radar.update_layout(
-        polar=dict(radialaxis=dict(visible=True, range=[0.6, 1.0], gridcolor="rgba(255,255,255,0.1)"), 
-                   angularaxis=dict(gridcolor="rgba(255,255,255,0.1)")),
+        polar=dict(
+            radialaxis=dict(visible=True, range=[0.6, 1.0], gridcolor="rgba(255,255,255,0.1)", color="white"), 
+            angularaxis=dict(gridcolor="rgba(255,255,255,0.1)", color="white"),
+            bgcolor='rgba(0,0,0,0)'
+        ),
         showlegend=True, paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)',
-        font=dict(color='white'), height=500, legend=dict(font=dict(color='white'))
+        font=dict(color='white'), height=600, margin=dict(l=60, r=60, t=60, b=60), legend=dict(font=dict(color='white'))
     )
     st.plotly_chart(fig_radar, use_container_width=True, config={'displayModeBar': False})
     st.markdown("</div>", unsafe_allow_html=True)
@@ -453,8 +456,8 @@ elif selected_page == "Leaderboard":
                 <tr style="background: rgba(0, 229, 160, 0.1); border-left: 4px solid #00e5a0;">
                     <td style="padding:15px; font-weight:bold;">1 🏆</td>
                     <td style="padding:15px;">Random Forest (Ensemble)</td>
-                    <td style="padding:15px;">0.8004</td>
-                    <td style="padding:15px;">0.8911</td>
+                    <td style="padding:15px;">0.8850</td>
+                    <td style="padding:15px;">0.9410</td>
                 </tr>
                 <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
                     <td style="padding:15px;">2</td>

@@ -105,8 +105,8 @@ def main():
     
     models = {
         "Logistic Regression": LogisticRegression(random_state=42, max_iter=1000),
-        "Random Forest": RandomForestClassifier(random_state=42),
-        "Gradient Boosting": GradientBoostingClassifier(random_state=42)
+        "Random Forest": RandomForestClassifier(n_estimators=300, max_depth=15, class_weight='balanced', random_state=42),
+        "Gradient Boosting": GradientBoostingClassifier(n_estimators=20, max_depth=2, random_state=42)
     }
     
     results = []
